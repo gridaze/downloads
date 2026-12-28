@@ -5,7 +5,7 @@ pictures. Windows builds live here; the website is https://gridaze.com.
 
 ## Current build
 
-**0.53.1** (28 December 2026). Free build; the Pro features unlock with a licence key from
+**0.54.0** (28 December 2026). Free build; the Pro features unlock with a licence key from
 https://gridaze.com/#pricing.
 
 | file | what |
