@@ -5,7 +5,7 @@ pictures. Windows builds live here; the website is https://gridaze.com.
 
 ## Current build
 
-**0.53.0** (28 December 2026). Free build; the Pro features unlock with a licence key from
+**0.53.1** (28 December 2026). Free build; the Pro features unlock with a licence key from
 https://gridaze.com/#pricing.
 
 | file | what |
@@ -20,6 +20,13 @@ statically linked Qt under LGPL-3.0) — unmodified upstream builds in a `tools\
 beside the app. Their licence texts, notices and the source offer ship with them
 (`licences\`, `THIRD-PARTY-NOTICES.md`, `SOURCES.md`); the corresponding source is hosted
 at https://github.com/gridaze/third-party-sources/releases/tag/v1.
+
+## What changed
+
+Every release gets an entry at https://gridaze.com/changelog (newest first), and the
+release notes below say what moved. The About tab in the app has a **Check for updates**
+button (off by default; switch it on in Settings ▸ Simple) that reads
+https://gridaze.com/version.json.
 
 ## Install
 
