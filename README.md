@@ -15,7 +15,7 @@ https://gridaze.com/#pricing.
 | `gridaze-<version>-x86_64.AppImage` | Linux x86_64 | chmod +x and run (uses the distribution's ffmpeg/mkvmerge, needs a Chromium-family browser) |
 | `gridaze_<version>_amd64.deb` | Debian/Ubuntu | `sudo apt install ./gridaze_<version>_amd64.deb` |
 | `gridaze-<version>-linux-x86_64.tar.gz` | Linux x86_64 | binary, desktop entry, icons, README and `install.sh` |
-| `SHA256SUMS-<version>.txt` | | sha256 of every artifact (`sha256sum -c`, `certutil -hashfile <file> SHA256` on Windows) |
+| `SHA256SUMS-<version>.txt` (+ `.sig`) | | sha256 of every artifact (`sha256sum -c`, `certutil -hashfile <file> SHA256` on Windows) |
 
 Both carry the three helper programs Gridaze runs as separate processes — FFmpeg
 (`ffmpeg.exe`, `ffprobe.exe`; GPL-3.0) and MKVToolNix (`mkvmerge.exe`; GPL-2.0-or-later,
@@ -23,6 +23,22 @@ statically linked Qt under LGPL-3.0) — unmodified upstream builds in a `tools\
 beside the app. Their licence texts, notices and the source offer ship with them
 (`licences\`, `THIRD-PARTY-NOTICES.md`, `SOURCES.md`); the corresponding source is hosted
 at https://github.com/gridaze/third-party-sources/releases/tag/v1.
+
+## Signatures
+
+The Linux artifacts and the checksum file carry detached GPG signatures (`.sig`). The
+release key is [gridaze-release-key.asc](https://github.com/gridaze/downloads/releases/download/v0.54.1/gridaze-release-key.asc)
+(also at https://gridaze.com/gridaze-release-key.asc) — `Gridaze Releases <hello@gridaze.com>`,
+ed25519, fingerprint `EDD1 058E 1E3C 3FB9 AB16 7F2A 2460 1DEC C859 F33A`.
+
+```sh
+gpg --import gridaze-release-key.asc
+gpg --verify gridaze-0.54.1-x86_64.AppImage.sig gridaze-0.54.1-x86_64.AppImage
+gpg --verify SHA256SUMS-0.54.1.txt.sig SHA256SUMS-0.54.1.txt
+```
+
+The Windows `.exe` and the portable zip are **not** Authenticode-signed (no certificate
+purchase); they are covered by the signed `SHA256SUMS` file instead.
 
 ## What changed
 
