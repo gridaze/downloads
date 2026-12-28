@@ -5,14 +5,17 @@ pictures. Windows builds live here; the website is https://gridaze.com.
 
 ## Current build
 
-**0.54.0** (28 December 2026). Free build; the Pro features unlock with a licence key from
+**0.54.1** (28 December 2026). Free build; the Pro features unlock with a licence key from
 https://gridaze.com/#pricing.
 
-| file | what |
-|---|---|
-| `gridaze-setup-<version>.exe` | Windows 10/11 64-bit, per-user installer (no admin): app, Start Menu entry, uninstaller, "Open with" file association |
-| `gridaze-<version>-win64-portable.zip` | the same payload as a zip: unzip anywhere, run `gridaze.exe`, nothing written to the registry |
-| `SHA256SUMS-<version>.txt` | sha256 of each artifact (`sha256sum -c` on Linux, `certutil -hashfile <file> SHA256` on Windows) |
+| file | platform | what |
+|---|---|---|
+| `gridaze-setup-<version>.exe` | Windows 10/11 x64 | per-user installer (no admin): app, Start Menu entry, uninstaller, "Open with" entry; the bundled ffmpeg/ffprobe/mkvmerge and their licences |
+| `gridaze-<version>-win64-portable.zip` | Windows 10/11 x64 | the same payload as a zip: unzip anywhere, run `gridaze.exe` |
+| `gridaze-<version>-x86_64.AppImage` | Linux x86_64 | chmod +x and run (uses the distribution's ffmpeg/mkvmerge, needs a Chromium-family browser) |
+| `gridaze_<version>_amd64.deb` | Debian/Ubuntu | `sudo apt install ./gridaze_<version>_amd64.deb` |
+| `gridaze-<version>-linux-x86_64.tar.gz` | Linux x86_64 | binary, desktop entry, icons, README and `install.sh` |
+| `SHA256SUMS-<version>.txt` | | sha256 of every artifact (`sha256sum -c`, `certutil -hashfile <file> SHA256` on Windows) |
 
 Both carry the three helper programs Gridaze runs as separate processes — FFmpeg
 (`ffmpeg.exe`, `ffprobe.exe`; GPL-3.0) and MKVToolNix (`mkvmerge.exe`; GPL-2.0-or-later,
